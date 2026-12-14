@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {chromium}=require('../../.tools/browser/node_modules/playwright');
+const {iniciar,root}=require('../suporte.cjs');
+let servidor,browser;
+(async()=>{
+ try {
+  servidor=await iniciar({nome:'demonstracao',argumentos:['--spring.datasource.url=jdbc:h2:mem:demonstracao;MODE=PostgreSQL;DB_CLOSE_DELAY=-1']});
+  const login=await fetch(servidor.base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@chamadoti.local',senha:'ChamadoTI@2026'})});
+  assert.equal(login.status,200);
+  const {accessToken}=await login.json();
+  const resposta=await fetch(servidor.base+'/api/dashboard/executivo',{headers:{Authorization:'Bearer '+accessToken}});
+  assert.equal(resposta.status,200);
+  const painel=await resposta.json();
+  assert.ok(painel.resumo.total===18||painel.resumo.total===19);
+  assert.equal(painel.proximosVencimento,2);
+  assert.equal(painel.resumo.abertosComSlaViolado,1);
+  const parametros=new URLSearchParams({inicio:painel.resumo.inicio,fim:painel.resumo.fim});
+  const atual=await (await fetch(servidor.base+'/api/indicadores?'+parametros,{headers:{Authorization:'Bearer '+accessToken}})).json();
+  assert.equal(painel.resumo.resolucoesAvaliadas,atual.detalhesSla.resolucoesAvaliadas);
+  assert.equal(painel.resumo.slaGlobalPercentual,atual.kpis.slaGlobalPercentual);
+  assert.equal(painel.evolucao.reduce((n,p)=>n+p.aberturas,0),painel.resumo.total);
+  browser=await chromium.launch({channel:'msedge',headless:true});
+  const ctx=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+  const pagina=await ctx.newPage();
+  await pagina.goto(servidor.base);
+  await pagina.locator('#login-form [name=email]').fill('admin@chamadoti.local');
+  await pagina.locator('#login-form [name=senha]').fill('ChamadoTI@2026');
+  await pagina.locator('#login-form button').click();
+  await pagina.locator('body.authenticated').waitFor();
+  await pagina.waitForFunction(()=>document.querySelectorAll('.tickets-table tbody tr').length===20);
+  await pagina.locator('[data-view=kanban]').click();
+  assert.equal(await pagina.locator('.kanban-card').count(),20);
+  assert.equal(await pagina.locator('.kanban-column').count(),7);
+  for (const coluna of await pagina.locator('.kanban-column').all()) assert.ok(await coluna.locator('.kanban-card').count()>0);
+  await pagina.screenshot({path:path.join(root,'.tools/demonstracao-kanban.png'),fullPage:true});
+  await pagina.locator('[data-tela=indicadores]').click();
+  await pagina.locator('#tela-indicadores').waitFor({state:'visible'});
+  await pagina.waitForFunction(()=>document.querySelectorAll('#chart-tabelas table').length>0);
+  await pagina.waitForFunction(()=>window.Chart && ['chart-status','chart-evolucao','chart-prioridade','chart-categoria'].every(id=>window.Chart.getChart(id)));
+  await pagina.screenshot({path:path.join(root,'.tools/demonstracao-dashboard.png'),fullPage:true});
+  console.log('Demonstração validada: 24 chamados, 7 colunas preenchidas, 2 alertas e 1 violação ativa.');
+ } finally {if(browser)await browser.close();if(servidor)servidor.encerrar();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

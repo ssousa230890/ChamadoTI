@@ -1,0 +1,23 @@
+ChamadoTI — demonstração e operação
+
+1. Windows: execute iniciar.cmd. Linux: bash iniciar.sh (Java 21 necessário).
+2. Acesse http://127.0.0.1:8080. O terminal deve permanecer aberto.
+3. Contas locais: admin@chamadoti.local, tecnico@chamadoti.local,
+   solicitante@chamadoti.local. Senha de todas: ChamadoTI@2026.
+4. Ctrl+C encerra o servidor. Preserve a pasta dados/ entre execuções.
+
+O banco H2 nasce limpo, com contas e categorias demonstrativas. Nenhum dado pessoal,
+token ou chave do computador de desenvolvimento é distribuído.
+O runtime Windows incluído usa a arquitetura do computador que gerou o pacote.
+Linux exige Java 21 instalado ou um runtime Linux compatível em runtime/.
+
+PostgreSQL: copie .env.example para .env, preencha DB_PASSWORD, JWT_SECRET_BASE64
+(32 bytes aleatórios codificados em Base64) e credenciais do primeiro administrador.
+Defina DB_URL e inicie com iniciar.cmd -Perfil prod; Linux: SPRING_PROFILES_ACTIVE=prod.
+Suba o banco com docker compose --env-file .env up -d --wait.
+Não use as senhas de demonstração em uma implantação real.
+
+Backup H2: encerre a aplicação e copie dados/ para um local seguro. Para restaurar,
+com o servidor parado, preserve a base atual e recoloque a cópia no mesmo caminho.
+PostgreSQL: use pg_dump em formato custom (-Fc) e valide pg_restore em outro banco.
+O README.md contém arquitetura, contratos, testes e procedimentos detalhados.

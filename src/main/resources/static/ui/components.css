@@ -1,0 +1,90 @@
+/* Contratos visuais compartilhados. Layout e fluxos permanecem nos módulos. */
+html,body{background:var(--bg);color:var(--ink)}
+body:not(.authenticated){background:var(--bg)}
+a{color:var(--accent)}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+#sidebar{background:var(--sidebar-bg);border-right:1px solid var(--line);box-shadow:none}
+#sidebar .sidebar-caption,#sidebar .sidebar-bottom span,#navegacao a{color:var(--sidebar-muted)}
+#sidebar .sidebar-bottom{color:var(--sidebar-ink)}
+#navegacao button{color:var(--sidebar-muted)}
+#navegacao button:hover{background:var(--surface-hover);color:var(--sidebar-ink);box-shadow:none}
+#navegacao button[aria-current]{background:var(--sidebar-selected);color:var(--accent)}
+.brand,.brand>span{color:var(--ink)}
+.panel,.metrics article,.chart-card,.kanban-card,.login-panel{box-shadow:var(--shadow);border-color:var(--line)}
+dialog{box-shadow:var(--shadow-modal);border:1px solid var(--line)}
+dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(2px)}
+.toast{box-shadow:var(--shadow-raised)}
+button,.button{background:var(--primary);color:var(--on-primary);filter:none;box-shadow:none}
+button:hover,.button:hover{background:var(--primary-hover);filter:none;box-shadow:none}
+.secondary,.icon-button{background:var(--surface);color:var(--ink);border:1px solid var(--input-border)}
+.secondary:hover,.icon-button:hover{background:var(--surface-hover);color:var(--ink)}
+.danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}
+.danger:hover{background:var(--danger-bg);color:var(--danger);border-color:var(--danger)}
+button:disabled{opacity:1;background:var(--surface-muted);color:var(--muted);border-color:var(--line);box-shadow:none}
+input,select,textarea{background:var(--input-bg);border:1px solid var(--input-border);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--placeholder);opacity:1}
+input[readonly],input:disabled,select:disabled,textarea:disabled{background:var(--surface-muted);color:var(--muted);opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);box-shadow:0 0 0 4px var(--focus-soft)}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.segmented{background:var(--surface-muted);border-color:var(--line)}
+.segmented button,.segmented button:hover{background:transparent;color:var(--muted);box-shadow:none}
+.segmented button[aria-pressed=true],#periodos button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.search-trigger,.command-result{background:var(--surface-muted);color:var(--muted);border-color:var(--line)}
+.search-trigger:hover,.command-result:hover,.command-result:focus{background:var(--accent-soft);color:var(--accent)}
+.suggestion-link,.suggestion-link:hover{background:transparent;color:var(--accent);box-shadow:none}
+.toast button,.toast button:hover{background:transparent;box-shadow:none}
+.tickets-table th,.leaderboard th{background:var(--surface-muted);color:var(--muted)}
+.tickets-table tr:hover td,.leaderboard tbody tr:hover td{background:var(--surface-hover)}
+.ticket-protocol,.ticket-top .id,#acao:has(.ticket) .dialog-title h2{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ticket-avatar,.avatar{background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
+.eyebrow{color:var(--muted)}
+.ticket-category{background:var(--neutral-bg);color:var(--neutral);border-color:var(--neutral-border)}
+/* A semântica é consistente na tabela, no Kanban e dentro do modal. */
+:is(body,#tela-chamados,#acao) :is(.badge,.priority,.sla-pill)[class]{
+  --badge-ink:var(--info);--badge-bg:var(--info-bg);--badge-border:var(--info-border);
+  display:inline-flex;align-items:center;gap:0;
+  color:var(--badge-ink);background:var(--badge-bg);border:1px solid var(--badge-border);
+  border-radius:6px;padding:4px 8px;font-weight:600;font-size:11px;line-height:1.5;
+}
+:is(body,#tela-chamados,#acao) :is(.badge.RESOLVIDO,.sla-pill.NO_PRAZO){--badge-ink:var(--success);--badge-bg:var(--success-bg);--badge-border:var(--success-border)}
+:is(body,#tela-chamados,#acao) :is(.priority.CRITICA,.sla-pill.VIOLADO){--badge-ink:var(--danger);--badge-bg:var(--danger-bg);--badge-border:var(--danger-border)}
+:is(body,#tela-chamados,#acao) :is(.priority.ALTA,.sla-pill.PROXIMO_VENCER){--badge-ink:var(--warning);--badge-bg:var(--warning-bg);--badge-border:var(--warning-border)}
+:is(body,#tela-chamados,#acao) :is(.badge.FECHADO,.badge.CANCELADO,.badge.AGUARDANDO_USUARIO,.priority.BAIXA,.sla-pill.NA){--badge-ink:var(--neutral);--badge-bg:var(--neutral-bg);--badge-border:var(--neutral-border)}
+.sla.NO_PRAZO{color:var(--success);background:var(--success-bg);border-color:var(--success-border)}
+.sla.PROXIMO_VENCER{color:var(--warning);background:var(--warning-bg);border-color:var(--warning-border)}
+.sla.VIOLADO{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-border)}
+.sla.NA{color:var(--neutral);background:var(--neutral-bg);border-color:var(--neutral-border)}
+.trend.good,.mttr-good{color:var(--success);background:var(--success-bg)}
+.trend.bad,.mttr-slow,#dashboard-alerta.has-warning{color:var(--warning);background:var(--warning-bg);border-color:var(--warning-border)}
+.rank-position[class*=top-]{color:var(--ink);background:var(--surface-muted);border:1px solid var(--line)}
+.rank-sla{color:var(--success)}
+.kpi-progress,.rank-progress{accent-color:var(--success-base)}
+.kpi-progress::-moz-progress-bar,.rank-progress::-moz-progress-bar{background:var(--success-base)}
+.kpi-below .kpi-progress::-moz-progress-bar{background:var(--warning-base)}
+.login-panel::before{background:var(--accent-soft);color:var(--accent)}
+.login-panel{box-shadow:var(--shadow)}
+.photo-editor{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;margin:12px 0 20px;background:var(--surface-muted)}
+.photo-label{font-size:13px;font-weight:600;color:var(--ink)}
+.photo-editor>img{width:88px;height:88px;object-fit:cover;border-radius:50%;border:1px solid var(--input-border)}
+.photo-editor>label{margin:0}.photo-editor input{font-size:12px}
+.photo-editor>button{width:fit-content;font-size:12px;padding:8px 12px}
+.photo-error{color:var(--danger);font-size:12px}.photo-error:empty{display:none}
+.user-photo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--line);float:left;margin:0 14px 12px 0}
+.user-row{display:flow-root}
+.ticket-avatar>img,.rank-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.user-form>button[type=submit]{grid-column:1/-1;justify-self:start;width:auto}
+/* Atalhos de status usam o mesmo filtro e os mesmos contadores da fila. */
+#tela-chamados .metrics .metric-filter{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;min-height:166px;padding:20px 24px 36px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;user-select:none;box-shadow:var(--shadow);transition:all .2s ease}
+#tela-chamados .metric-filter>span:first-child{font-size:12px;color:var(--muted);padding-right:18px}
+#tela-chamados .metric-filter strong{font-size:29px;color:var(--ink);line-height:1.3;margin-top:8px;letter-spacing:-.8px}
+#tela-chamados .metric-filter:nth-child(3) strong{color:var(--accent)}
+#tela-chamados .metric-filter:nth-child(4) strong{color:var(--success)}
+#tela-chamados .metric-filter small{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+#tela-chamados .metric-filter .metric-arrow{position:absolute;right:18px;top:16px;color:var(--metric-arrow);font-size:17px}
+#tela-chamados .metric-filter .metric-action{position:absolute;bottom:13px;right:18px;font-size:10px;font-weight:600;color:var(--muted)}
+#tela-chamados .metrics .metric-filter:hover{transform:translateY(-2px);box-shadow:var(--metric-hover-shadow);border-color:var(--metric-hover-border)}
+#tela-chamados .metrics .metric-filter.active{border:2px solid var(--primary);background:var(--accent-soft);padding:19px 23px 35px}
+#tela-chamados .metrics .metric-filter:active{transform:scale(.98)}
+#tela-chamados .metrics .metric-filter:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+@media(max-width:640px){#tela-chamados .metrics .metric-filter{padding:16px 16px 36px;min-height:170px}#tela-chamados .metrics .metric-filter.active{padding:15px 15px 35px}#tela-chamados .metric-filter>span:first-child{font-size:11px}#tela-chamados .metric-filter strong{font-size:26px}#tela-chamados .metric-filter small{font-size:10px}#tela-chamados .metric-filter .metric-arrow{right:12px}#tela-chamados .metric-filter .metric-action{right:12px}}
+@media(prefers-reduced-motion:reduce){#tela-chamados .metrics .metric-filter{transition:none}#tela-chamados .metrics .metric-filter:hover,#tela-chamados .metrics .metric-filter:active{transform:none}}

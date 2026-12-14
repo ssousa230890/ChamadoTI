@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChamadoTI · Central de suporte</title><link rel="stylesheet" href="/ui/tokens.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui/workspace.css">
+  <link rel="stylesheet" href="/ui/dashboard.css">
+  <link rel="stylesheet" href="/ui/tickets.css">
+  <link rel="stylesheet" href="/ui/components.css">
+  <script src="/app.js" defer></script>
+  <script src="/itsm.js" defer></script>
+  <script type="module" src="/ui/workspace.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">CT<span>ChamadoTI<small>CENTRAL DE SUPORTE</small></span></a><div class="top-tools"><button type="button" id="sidebar-toggle" class="icon-button" aria-label="Alternar menu" aria-expanded="true" hidden>☰</button><button id="quick-search" type="button" class="search-trigger" hidden>Buscar na central <kbd>Ctrl K</kbd></button><button id="theme-toggle" type="button" class="icon-button" aria-label="Alternar tema">◐</button><div class="session"><span id="identidade" class="local">Ambiente local</span><button id="senha-conta" class="secondary" hidden>Minha senha</button><button id="sair" class="secondary" hidden>Sair</button><span id="avatar" class="avatar" aria-hidden="true" hidden></span></div></div></header>
+  <aside id="sidebar" hidden><div class="sidebar-caption">WORKSPACE</div>    <nav id="navegacao" aria-label="Módulos da central">
+      <button type="button" data-tela="chamados" aria-current="page">Chamados</button>
+      <button type="button" data-tela="conhecimento">Base de conhecimento</button>
+      <button type="button" data-tela="indicadores" data-admin hidden>Indicadores</button>
+      <button type="button" data-tela="catalogo" data-admin hidden>Categorias e SLA</button>
+      <button type="button" data-tela="usuarios" data-admin hidden>Usuários</button>
+      <a href="/swagger-ui/index.html" target="_blank" rel="noopener">API · Swagger ↗</a>
+    </nav><div class="sidebar-bottom">ChamadoTI <span>IT Service Management</span></div></aside>
+  <section id="login-panel" class="panel login-panel">
+    <p class="eyebrow">ACESSO À CENTRAL</p><h1>Bem-vindo ao ChamadoTI</h1><p>Entre com sua conta para continuar.</p>
+    <form id="login-form"><label>E-mail<input name="email" type="email" required autocomplete="username" maxlength="254"></label><label>Senha<input name="senha" type="password" required autocomplete="current-password" maxlength="72"></label><p id="login-erro" role="alert" hidden></p><button type="submit">Entrar</button></form>
+  </section>
+  <main id="aplicacao" hidden>
+
+    <div id="toast-region" aria-live="polite" aria-atomic="false"></div><p id="aviso" role="status" hidden></p>
+    <div id="tela-chamados" data-modulo>
+    <section class="intro"><div><p class="eyebrow">CENTRAL DE ATENDIMENTO</p><h1>Chamados de suporte</h1><p>Organize a fila, acompanhe os prazos e avance cada atendimento.</p></div><a class="button" href="#novo">+ Novo chamado</a></section>
+    <section class="metrics" aria-label="Resumo dos chamados">
+      <button type="button" class="metric-filter active" data-status-filter="" aria-pressed="true" aria-label="Filtrar por todos os status"><span>Total de chamados</span><span class="metric-arrow" aria-hidden="true">↗</span><strong id="total">—</strong><small>Visíveis para o seu perfil</small><span class="metric-action" aria-hidden="true">Ver todos →</span></button>
+      <button type="button" class="metric-filter" data-status-filter="ABERTO" aria-pressed="false" aria-label="Filtrar por Abertos"><span>Abertos</span><span class="metric-arrow" aria-hidden="true">↗</span><strong id="abertos">—</strong><small>Aguardando triagem</small><span class="metric-action" aria-hidden="true">Filtrar fila →</span></button>
+      <button type="button" class="metric-filter" data-status-filter="EM_ATENDIMENTO" aria-pressed="false" aria-label="Filtrar por Em atendimento"><span>Em atendimento</span><span class="metric-arrow" aria-hidden="true">↗</span><strong id="atendimento">—</strong><small>Em execução pela equipe</small><span class="metric-action" aria-hidden="true">Filtrar fila →</span></button>
+      <button type="button" class="metric-filter" data-status-filter="RESOLVIDO" aria-pressed="false" aria-label="Filtrar por Resolvidos"><span>Resolvidos</span><span class="metric-arrow" aria-hidden="true">↗</span><strong id="resolvidos">—</strong><small>Aguardando fechamento</small><span class="metric-action" aria-hidden="true">Filtrar fila →</span></button>
+    </section>
+    <div class="workspace">
+      <section class="panel list-panel"><div class="panel-title"><div><p class="eyebrow">FILA DE SUPORTE</p><h2>Central de chamados</h2><p>Encontre uma solicitação e abra os detalhes para continuar.</p></div><button class="secondary" id="atualizar">↻ Atualizar</button></div>
+        <div class="filters"><label>Buscar<input id="busca" type="search" placeholder="Protocolo, título ou descrição" maxlength="160"></label><label>Status<select id="filtro"><option value="">Todos os status</option><option value="ABERTO">Aberto</option><option value="EM_TRIAGEM">Em triagem</option><option value="AGUARDANDO_USUARIO">Aguardando usuário</option><option value="FECHADO">Fechado</option><option value="EM_ATENDIMENTO">Em atendimento</option><option value="RESOLVIDO">Resolvido</option><option value="CANCELADO">Cancelado</option></select></label></div>
+        <details class="advanced"><summary>Filtros avançados</summary><div class="filters">
+          <label>Protocolo<input id="filtro-protocolo" maxlength="40" placeholder="INC-2026-0001"></label>
+          <label>Prioridade<select id="filtro-prioridade"><option value="">Todas</option><option value="BAIXA">Baixa</option><option value="MEDIA">Média</option><option value="ALTA">Alta</option><option value="CRITICA">Crítica</option></select></label>
+          <label>Categoria<select id="filtro-categoria"><option value="">Todas</option></select></label>
+          <label id="filtro-tecnico-label" hidden>Técnico<select id="filtro-tecnico"><option value="">Todos</option></select></label>
+        </div><button type="button" class="secondary" id="limpar-filtros">Limpar filtros</button></details>
+        <div class="list-toolbar"><div id="view-switch" class="segmented" role="group" aria-label="Visualização"><button type="button" data-view="tabela" aria-pressed="true">Tabela</button><button type="button" data-view="kanban" data-equipe hidden aria-pressed="false">Kanban</button></div><button type="button" id="exportar" class="secondary">↓ Exportar CSV</button></div><p id="view-hint" class="meta">Resultados filtrados e paginados.</p><div id="operacao"></div><div id="chamados" aria-live="polite"><p class="empty">Carregando chamados…</p></div><div class="actions"><button id="chamados-anterior" class="secondary">Anterior</button><span id="chamados-pagina"></span><button id="chamados-proximo" class="secondary">Próxima</button></div>
+      </section>
+      <section class="panel" id="novo"><div class="panel-title"><div><p class="eyebrow">NOVA SOLICITAÇÃO</p><h2>Como podemos ajudar?</h2><p>Descreva o problema para iniciar o atendimento.</p></div></div>
+        <form id="abertura">
+          <fieldset class="request-problem"><legend><span>01</span> O que aconteceu?</legend>
+          <label>Título<input name="titulo" required maxlength="160" placeholder="Ex.: Sem acesso à rede"></label>
+          <label>Descrição<textarea name="descricao" rows="4" required maxlength="10000" placeholder="Conte o que aconteceu e o que já tentou."></textarea></label>
+          </fieldset><fieldset class="request-person"><legend><span>02</span> Quem está solicitando?</legend><p class="form-note">Dados da sua conta, preenchidos automaticamente.</p>
+          <label>Solicitante<input name="nome" readonly></label>
+          <label>E-mail<input name="email" type="email" readonly></label>
+          </fieldset><fieldset class="request-classification"><legend><span>03</span> Classificação do atendimento</legend><div class="classification-fields">
+          <label>Tipo<select name="tipo"><option value="INCIDENTE">Incidente</option><option value="REQUISICAO_SERVICO">Requisição de serviço</option><option value="DUVIDA">Dúvida</option></select></label>
+<label>Categoria<select name="categoriaId" required></select></label>
+<label>Impacto<select name="impacto"><option value="BAIXO">Baixo</option><option value="MEDIO" selected>Médio</option><option value="ALTO">Alto</option></select></label>
+<label>Urgência<select name="urgencia"><option value="BAIXA">Baixa</option><option value="MEDIA" selected>Média</option><option value="ALTA">Alta</option></select></label>
+<label id="prioridade-abertura">Prioridade<select name="prioridade"><option value="" selected>Automática pelo impacto e urgência</option><option value="BAIXA">Baixa</option><option value="MEDIA">Média</option><option value="ALTA">Alta</option><option value="CRITICA">Crítica</option></select></label>
+          </div></fieldset><div class="request-submit"><p>O protocolo será gerado ao enviar a solicitação.</p><button type="submit">Abrir chamado →</button></div>
+        </form>
+      </section>
+    </div>
+    </div>
+    <section class="panel" id="tela-conhecimento" data-modulo hidden aria-labelledby="titulo-conhecimento">
+      <div class="panel-title"><div><p class="eyebrow">SOLUÇÕES COMPARTILHADAS</p><h1 id="titulo-conhecimento">Base de conhecimento</h1><p>Encontre orientações por assunto ou categoria.</p></div><button id="novo-artigo" data-equipe hidden>Novo artigo</button></div>
+      <form id="artigos-filtros" class="filters"><label>Palavra-chave<input name="texto" type="search" maxlength="160" placeholder="Título ou conteúdo"></label><label>Categoria<select name="categoriaId" id="artigos-categoria"><option value="">Todas</option></select></label><button>Buscar artigos</button></form>
+      <p id="artigos-estado" role="status"></p><div id="artigos-lista"></div><div id="artigos-paginacao" class="actions"></div>
+    </section>
+    <section class="panel" id="tela-indicadores" data-modulo hidden aria-labelledby="titulo-indicadores">
+      <div class="dashboard-heading"><div><p class="eyebrow">VISÃO EXECUTIVA E OPERACIONAL</p><h1 id="titulo-indicadores">Indicadores</h1><p>Volume, qualidade e capacidade da equipe em uma única visão.</p></div><span class="dashboard-live">Dados do sistema</span></div>
+      <div id="periodos" class="segmented" role="group" aria-label="Período"><button type="button" data-periodo="HOJE">Hoje</button><button type="button" data-periodo="7D">7 dias</button><button type="button" data-periodo="30D" aria-pressed="true">30 dias</button><button type="button" data-periodo="90D">90 dias</button><button type="button" data-periodo="MES_ATUAL">Este mês</button><button type="button" data-periodo="ANO_ATUAL">Este ano</button><button type="button" data-periodo="TODOS">Tudo</button></div>
+      <form id="dashboard-filtros" class="filters"><label>Categoria<select id="dashboard-categoria" name="categoriaId"><option value="">Todas</option></select></label><label>Técnico<select id="dashboard-tecnico" name="tecnicoId"><option value="">Todos</option></select></label><label>Início personalizado<input type="datetime-local" name="inicio"></label><label>Fim exclusivo<input type="datetime-local" name="fim"></label><div class="dashboard-actions"><button id="dashboard-atualizar">Atualizar indicadores</button><button type="button" id="dashboard-exportar" class="secondary" disabled>Exportar resumo</button></div></form>
+      <p id="dashboard-periodo" role="status" aria-live="polite"></p><div id="dashboard-cards" class="metrics dashboard-kpis"></div><p id="dashboard-alerta" role="status"></p>
+      <div class="chart-grid dashboard-charts">
+        <section class="chart-card evolution-card"><div class="chart-heading"><div><p class="eyebrow">DEMANDA E ENTREGA</p><h2>Evolução do atendimento</h2></div><div class="segmented" role="group" aria-label="Agrupamento temporal"><button type="button" data-serie="dia" aria-pressed="true">Por dia</button><button type="button" data-serie="mes" aria-pressed="false">Por mês</button></div></div><p id="dashboard-janela" class="meta"></p><div class="chart-box"><canvas id="chart-evolucao" role="img" aria-label="Evolução de aberturas e resoluções"></canvas></div></section>
+        <section class="chart-card"><p class="eyebrow">SITUAÇÃO DA FILA</p><h2>Distribuição por status</h2><p class="meta">Clique em uma fatia para consultar os chamados.</p><div class="chart-box"><canvas id="chart-status" role="img" aria-label="Distribuição de chamados por status"></canvas></div></section>
+        <section class="chart-card"><p class="eyebrow">ORIGEM DA DEMANDA</p><h2>Chamados por categoria</h2><p class="meta">Clique em uma barra para abrir a fila da categoria.</p><div class="chart-box"><canvas id="chart-categoria" role="img" aria-label="Volume de chamados por categoria"></canvas></div></section>
+        <section class="chart-card"><p class="eyebrow">QUALIDADE DA ENTREGA</p><h2>SLA por prioridade</h2><p class="meta">Metas de resposta e resolução. Pendentes e em risco ficam fora do percentual, como no KPI global.</p><div class="chart-box"><canvas id="chart-prioridade" role="img" aria-label="Metas cumpridas, pendentes, em risco e violadas por prioridade"></canvas></div></section>
+      </div><p id="chart-estado" class="meta" role="status"></p>
+      <section class="leaderboard chart-card" aria-labelledby="ranking-titulo"><div class="chart-heading"><div><p class="eyebrow">PRODUTIVIDADE E CAPACIDADE</p><h2 id="ranking-titulo">Equipe em foco</h2></div><span class="meta">Ordenação: resoluções, MTTR e nome</span></div><p class="meta">Resoluções no período. Carga ativa considera o atendimento atual, inclusive chamados mais antigos.</p><div id="dashboard-ranking" class="table-scroll"></div></section>
+      <details class="accessible-data"><summary>Dados dos gráficos em tabelas</summary><div id="chart-tabelas"></div></details><details class="dashboard-method"><summary>Como calculamos estes indicadores</summary><p id="dashboard-amostras"></p></details><div id="dashboard-status" hidden></div>
+    </section>
+    <section class="panel" id="tela-catalogo" data-modulo hidden aria-labelledby="titulo-catalogo">
+      <div class="panel-title"><div><p class="eyebrow">CONFIGURAÇÃO DO ATENDIMENTO</p><h1 id="titulo-catalogo">Categorias e SLA</h1><p>Prazos em minutos corridos. As regras novas se aplicam a novas aberturas ou reclassificações.</p></div><button id="nova-categoria">Nova categoria</button></div>
+      <div id="categorias-lista"></div>
+    </section>
+    <section class="panel admin-panel" id="usuarios-painel" data-modulo hidden>
+      <div class="panel-title"><div><p class="eyebrow">ADMINISTRAÇÃO</p><h2>Usuários e permissões</h2></div></div>
+      <details><summary>Cadastrar usuário</summary><form id="usuario-form" class="user-form">
+        <label>Nome<input name="nome" required maxlength="160"></label><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="off"></label>
+        <label>Senha inicial<input name="senha" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+        <label>Perfil<select name="perfil"><option>SOLICITANTE</option><option>TECNICO</option><option>ADMIN</option></select></label>
+        <label>Especialidade<input name="especialidade" maxlength="160" placeholder="Obrigatória para técnico"></label><button type="submit">Cadastrar</button>
+      </form></details>
+      <div id="usuarios-lista" aria-live="polite"></div><div class="actions"><button id="usuarios-anterior" class="secondary">Anterior</button><span id="usuarios-pagina"></span><button id="usuarios-proximo" class="secondary">Próxima</button></div>
+    </section>
+    <footer>ChamadoTI · Gestão de suporte técnico</footer>
+  </main>
+  <dialog id="command-palette" aria-labelledby="command-title"><div class="dialog-title"><h2 id="command-title">Busca global</h2><button type="button" id="command-close" class="secondary">Fechar</button></div><label>Buscar chamados e artigos<input id="command-input" type="search" maxlength="160" autocomplete="off" placeholder="Protocolo, título ou solicitante"></label><p id="command-state" role="status">Digite pelo menos 2 caracteres.</p><div id="command-results"></div></dialog>
+  <dialog id="acao"><form id="form-acao"><div class="dialog-title"><h2 id="acao-titulo"></h2><button type="button" class="secondary" id="fechar" aria-label="Fechar">Fechar</button></div><p id="acao-descricao"></p><div id="acao-campos"></div><p id="acao-erro" role="alert" hidden></p><button type="submit" id="confirmar">Confirmar</button></form></dialog>
+</body></html>

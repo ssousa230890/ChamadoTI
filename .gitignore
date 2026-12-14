@@ -1,0 +1,8 @@
+/target/
+/out/
+/.tools/
+/dados/
+*.log
+/.env
+/dist/
+/backups/

@@ -1,0 +1,87 @@
+/* Fila e abertura usam a largura disponível; cores acompanham o tema ativo. */
+#tela-chamados .intro{padding:8px 0 4px;align-items:center}
+#tela-chamados .intro h1{font-size:32px;letter-spacing:-1.1px}
+#tela-chamados .intro .button{padding:12px 20px;white-space:nowrap}
+#tela-chamados .metrics article{padding:20px 24px}
+#tela-chamados .metrics small{font-size:11px;margin-top:5px}
+#tela-chamados .workspace{grid-template-columns:minmax(0,1fr);gap:28px}
+#tela-chamados .list-panel{padding:26px;overflow:hidden}
+#tela-chamados .list-panel>.panel-title{align-items:center;margin-bottom:24px}
+#tela-chamados .list-panel>.filters{grid-template-columns:minmax(220px,2fr) minmax(180px,1fr);padding:18px 18px 4px;background:var(--surface-muted);border:1px solid var(--line);border-radius:12px}
+#tela-chamados .advanced{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0 16px;margin-bottom:16px}
+#tela-chamados .advanced>.filters{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+#tela-chamados .advanced>button{font-size:12px;padding:8px 12px}
+#tela-chamados .list-toolbar{padding:0 0 12px}
+#tela-chamados #view-hint{font-size:11px;line-height:1.6}
+#tela-chamados .table-scroll{border:1px solid var(--line);border-radius:12px;margin-top:18px}
+#tela-chamados .tickets-table{min-width:960px}
+#tela-chamados .tickets-table th{padding:14px 16px;font-size:10px;font-weight:700;letter-spacing:.8px}
+#tela-chamados .tickets-table td{padding:20px 16px}
+#tela-chamados .tickets-table tbody tr:last-child td{border-bottom:0}
+#tela-chamados .tickets-table td:first-child{width:34%;min-width:250px;max-width:390px}
+#tela-chamados .tickets-table h3{font-size:14px;line-height:1.5;margin:6px 0;color:var(--ink);font-weight:650}
+#tela-chamados .tickets-table td:last-child{text-align:right}
+.ticket-protocol{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.ticket-person{display:flex;align-items:center;gap:9px;font-size:12px;line-height:1.5;color:var(--ink)}
+.ticket-avatar{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:750;text-transform:uppercase}
+.ticket-deadline{display:flex;align-items:flex-start;flex-direction:column;gap:6px}
+.ticket-deadline small{font-size:10px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+#tela-chamados .badge,#tela-chamados .priority,#tela-chamados .sla-pill,.ticket-detail-badges .badge,.ticket-detail-badges .priority{padding:5px 9px;border-radius:6px;font-size:10px;line-height:1.5}
+#tela-chamados .badge::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
+#tela-chamados .badge.EM_ATENDIMENTO,#acao .badge.EM_ATENDIMENTO{color:var(--accent);background:var(--accent-soft)}
+#tela-chamados .list-panel>.actions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:18px;margin-top:20px;align-items:center}
+#tela-chamados .list-panel>.actions>span{margin-right:auto;font-size:12px}
+#tela-chamados .kanban{gap:16px;padding:6px 2px 18px;align-items:flex-start;scroll-snap-type:x proximity;scrollbar-color:var(--line) var(--surface-muted)}
+#tela-chamados .kanban-column{flex:0 0 286px;min-height:250px;max-height:620px;overflow-y:auto;border:1px solid var(--line);border-top:3px solid var(--muted);border-radius:12px;padding:14px;scroll-snap-align:start;scrollbar-width:thin;scrollbar-color:var(--line) var(--surface-muted)}
+#tela-chamados .kanban-column[data-status=EM_ATENDIMENTO]{border-top-color:var(--accent)}
+#tela-chamados .kanban-column[data-status=AGUARDANDO_USUARIO]{border-top-color:var(--warning)}
+#tela-chamados .kanban-column[data-status=RESOLVIDO],#tela-chamados .kanban-column[data-status=FECHADO]{border-top-color:var(--success)}
+#tela-chamados .kanban-column>h3{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink);margin:0 0 16px;gap:8px}
+.kanban-count{background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:6px;min-width:25px;text-align:center;padding:2px 6px;font-size:10px}
+#tela-chamados .kanban-card{padding:16px;border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow)}
+#tela-chamados .kanban-card[data-priority=CRITICA]{border-left:3px solid var(--danger)}
+.kanban-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tela-chamados .kanban-card h3{font-size:14px;line-height:1.55;margin:12px 0 8px}
+.ticket-category{display:inline-block;font-size:10px;color:var(--muted);background:var(--surface-muted);border:1px solid var(--line);padding:3px 7px;border-radius:5px;overflow-wrap:anywhere}
+#tela-chamados .kanban-card .ticket-deadline{margin:16px 0}
+.kanban-card-footer{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.kanban-card-footer button{width:100%}
+#tela-chamados .kanban-empty{font-size:11px;padding:26px 12px;border:1px dashed var(--line);border-radius:9px;text-align:center}
+#novo{scroll-margin-top:104px}
+#novo>.panel-title{padding-bottom:20px;border-bottom:1px solid var(--line)}
+#novo #abertura{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 32px}
+#abertura fieldset{min-width:0;margin:0;padding:0;border:0;align-self:start}
+#abertura legend{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:18px;padding:0;display:flex;align-items:center;gap:9px}
+#abertura legend span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:10px}
+#abertura .request-problem{grid-column:1;grid-row:1}
+#abertura textarea{min-height:200px;line-height:1.7}
+#abertura .request-person{grid-column:2}
+#abertura .request-classification{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}
+#abertura .classification-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.form-note{font-size:11px;margin:-5px 0 14px}
+.request-submit{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.request-submit p{font-size:12px}.request-submit button{min-width:190px}
+/* Detalhes preservam os mesmos comandos e permissões do atendimento. */
+#acao:has(.ticket){width:min(94vw,880px)}
+#acao:has(.ticket) .dialog-title h2{font-size:12px;letter-spacing:1px;color:var(--accent)}
+#acao:has(.ticket) #acao-descricao{font-size:22px;font-weight:700;line-height:1.4;color:var(--ink);letter-spacing:-.5px;overflow-wrap:anywhere;margin-bottom:18px}
+#acao .ticket{padding:0;border:0}
+.ticket-detail-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.ticket-detail-section{margin:22px 0 0}
+#acao .ticket h3{font-size:13px;margin:0 0 12px}
+#acao .ticket .description{font-size:14px;line-height:1.8;margin:0;padding:18px;background:var(--surface-muted);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap}
+.ticket-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticket-facts dt{font-size:10px;color:var(--muted);margin-bottom:5px}
+.ticket-facts dd{font-size:12px;font-weight:600;overflow-wrap:anywhere;margin:0;color:var(--ink)}
+#acao .sla-detalhes{border:1px solid var(--line);background:var(--surface-muted);padding:6px 16px;border-radius:10px}
+#acao .sla-detalhes .sla{padding:12px;border-radius:8px;margin:10px 0;font-size:12px}
+.ticket-solution{background:var(--success-bg);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:22px}
+#acao .ticket-solution h3{color:var(--success)}
+#acao .ticket-solution p{color:var(--ink);white-space:pre-wrap;line-height:1.7}
+.ticket-solution button{margin-top:12px}
+#acao .suggestions:empty{display:none}
+#acao .ticket .actions{border-top:1px solid var(--line);padding-top:16px;margin-top:0;gap:10px}
+#acao .ticket .actions button{padding:10px 14px}
+@media(max-width:1100px){#tela-chamados .advanced>.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#abertura .classification-fields{display:block}}
+@media(max-width:640px){#tela-chamados .intro{align-items:stretch}#tela-chamados .intro h1{font-size:27px}#tela-chamados .intro .button{text-align:center}#tela-chamados .list-panel{padding:16px}#tela-chamados .metrics article{padding:16px}#tela-chamados .metrics small{font-size:10px}#tela-chamados .list-panel>.filters,#tela-chamados .advanced>.filters{grid-template-columns:minmax(0,1fr)}#tela-chamados .list-panel>.filters{padding:14px 12px 0}#tela-chamados .list-panel>.actions{justify-content:space-between}#tela-chamados .list-panel>.actions>span{width:100%;margin-bottom:4px}#novo #abertura{display:flex;flex-direction:column;gap:22px}#abertura fieldset{width:100%}#abertura .request-classification{display:block}#abertura .request-classification legend{float:none}#abertura .request-classification label{clear:none}#abertura textarea{min-height:150px}.request-submit{flex-direction:column;align-items:stretch;width:100%}.request-submit button{width:100%}.ticket-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}#acao:has(.ticket) #acao-descricao{font-size:18px}#acao .ticket .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#acao .ticket .actions button{font-size:11px;padding:10px 8px}.ticket-detail-badges{gap:6px}}

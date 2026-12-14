@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-14T12:05:22.657Z",
+  "ambiente": "H2 em memória; profile demo",
+  "renovacao": {
+    "referencia": "2026-12-14T09:05:18",
+    "renovados": 24,
+    "ignorados": 0
+  },
+  "kpis": {
+    "total": 18,
+    "abertos": 9,
+    "emAtendimento": 6,
+    "criticos": 3,
+    "slaAvaliados": 24,
+    "slaCumpridos": 22,
+    "slaGlobalPercentual": 91.66666666666667,
+    "violados": 1,
+    "proximosVencimento": 2,
+    "mttrMinutos": 145,
+    "mttrFormatado": "2h 25m",
+    "resolucoesAvaliadas": 8,
+    "frtMinutos": 4,
+    "frtFormatado": "4 min",
+    "frtAvaliados": 15
+  },
+  "errosJavaScript": []
+}
