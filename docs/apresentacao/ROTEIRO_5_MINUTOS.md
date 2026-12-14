@@ -1,53 +1,63 @@
-# Roteiro de apresentação — ChamadoTI
+﻿# Roteiro de apresentação — ChamadoTI
 
-**Duração planejada:** 5 minutos, em sete slides. O destaque é a aplicação de Java e orientação a objetos. Abra `ChamadoTI_Apresentacao_Java.pdf` em tela cheia; os prints permitem apresentar mesmo sem executar o sistema.
+**Duração aproximada:** 5 minutos, em sete slides. As falas abaixo usam uma linguagem simples e mantêm o foco em Java. As orientações em negrito são apenas para você; não precisam ser lidas em voz alta.
 
 ## Slide 1 — O projeto · 0:00–0:25
 
-“Meu projeto é o ChamadoTI, um sistema para gerenciar chamados de suporte técnico. O objetivo do trabalho foi aplicar Java em uma situação real: receber uma solicitação, organizar o atendimento e acompanhar a solução. A base é Java 21 com orientação a objetos e Spring Boot. Vou mostrar o resultado e dois exemplos do código que sustentam o funcionamento.”
+“Meu projeto é o ChamadoTI, um sistema para organizar pedidos de suporte técnico. Um chamado é um pedido de ajuda, como quando um computador para de funcionar. O objetivo foi usar Java para resolver esse tipo de problema. Vou mostrar algumas telas e dois exemplos do código.”
+
+**Na tela:** apresente o nome do projeto e a imagem do sistema.
 
 ## Slide 2 — O problema e a solução · 0:25–1:05
 
-“Em um atendimento de suporte, precisamos saber qual é o problema, quem é o responsável e qual solicitação precisa de atenção primeiro. A aplicação reúne essas informações em uma fila. Há filtros, tabela e um quadro Kanban que organiza os chamados por estado. Solicitante, técnico e administrador têm permissões diferentes. O técnico acompanha o histórico, registra interações e resolve o chamado. Os prazos de resposta e resolução ajudam a identificar atrasos.”
+“Quando chegam vários pedidos de ajuda, fica difícil saber qual atender primeiro e quem está cuidando de cada um. O sistema reúne esses pedidos em uma fila. Cada chamado tem uma prioridade, uma situação e um responsável. Neste quadro, chamado Kanban, os pedidos ficam separados por etapas do atendimento. Assim, a equipe consegue acompanhar o trabalho. Também é possível pesquisar chamados, registrar comentários e consultar o que já aconteceu em cada atendimento.”
 
-**Aponte:** estados, prioridade, responsável e indicador de SLA no print. O Kanban apresenta a página atual da fila.
+**Na tela:** aponte as colunas do quadro e um chamado. Explique que cada coluna representa uma etapa.
 
-## Slide 3 — Organização em camadas · 1:05–1:45
+## Slide 3 — Como o código foi organizado · 1:05–1:45
 
-“Organizei o código em camadas. A interface faz uma requisição HTTP; o controller recebe os dados; o service executa o caso de uso; e o repository acessa o banco. Essa organização ajuda a localizar responsabilidades. As regras de ciclo de vida e de SLA ficam em classes próprias. Uso interfaces e injeção pelo construtor para receber dependências. O sistema também possui uma interface de console que reutiliza os serviços Java.”
+“Para organizar o código Java, dividi o sistema em partes, cada uma com uma tarefa. Uma parte recebe o pedido feito na tela. Outra verifica as regras, por exemplo, se uma mudança de situação é permitida. E outra salva ou consulta os dados no banco. Essa separação facilita encontrar e corrigir problemas. É uma aplicação da orientação a objetos: dividir as responsabilidades entre classes, em vez de colocar tudo em um único lugar.”
 
-**Aponte:** o fluxo da esquerda para a direita. H2 é usado localmente; existe configuração de PostgreSQL para produção.
+**Na tela:** acompanhe as setas da esquerda para a direita. Não é necessário ler todos os nomes em inglês.
 
-## Slide 4 — Record e validação · 1:45–2:30
+## Slide 4 — Java ajudando a organizar os dados · 1:45–2:30
 
-“Este é um trecho real do DTO usado na abertura de chamado. Em Java, o record permite representar dados com componentes finais e gerar automaticamente métodos como os acessores, equals e hashCode. Assim, o contrato de entrada fica conciso. As anotações Jakarta Validation exigem conteúdo e limitam o tamanho dos campos. Os tipos de chamado, impacto e urgência são enums. O construtor compacto também estabelece os valores padrão quando esses dados não são informados.”
+“Este primeiro exemplo mostra os dados necessários para abrir um chamado, como título e descrição. Usei um recurso do Java chamado record, que reúne essas informações e evita escrever várias linhas repetidas de código. Aqui também existem validações. Por exemplo, esta marcação impede que o título fique vazio, e esta outra limita o tamanho do texto. Isso ajuda a evitar pedidos incompletos e mostra que o sistema confere as informações antes de continuar.”
 
-**Aponte:** `record Abertura`, `@NotBlank`, `@Size` e os tipos enum. Record é recurso da linguagem; as anotações de validação pertencem à biblioteca Jakarta Validation.
+**Na tela:** aponte `record Abertura`, `@NotBlank` e `@Size`. O record é um recurso do Java; as marcações de validação vêm de uma biblioteca usada no projeto.
 
-## Slide 5 — Enum, switch e exceção · 2:30–3:20
+## Slide 5 — Java controlando as regras · 2:30–3:20
 
-“Neste segundo trecho, a regra determina para quais estados um chamado pode avançar. A switch expression usa o estado atual para produzir um conjunto de destinos permitidos. Por exemplo, um chamado aberto pode ir para triagem ou ser cancelado. Já um chamado fechado não possui nova transição nesse fluxo. Se alguém tentar uma mudança inválida, a aplicação lança uma exceção de negócio. Essa regra fica centralizada e é reutilizada pelos serviços.”
+“Neste segundo exemplo, o Java controla as mudanças de situação do chamado. O enum define uma lista de opções permitidas, como aberto, em atendimento e resolvido. Já o switch verifica a situação atual e determina quais mudanças podem acontecer. Por exemplo, um chamado aberto pode seguir para a triagem, que é a avaliação inicial do pedido. Se alguém tentar uma mudança que não é permitida, o sistema bloqueia a operação. Assim, a regra fica no código e vale para todos que usam o sistema.”
 
-**Aponte:** `switch`, `case`, `Set.of()` e `RegraNegocioException`. A classe também valida exigências como responsável e solução.
+**Na tela:** aponte `switch`, um `case` e `RegraNegocioException`. Explique a exceção como o aviso usado pelo código para interromper uma ação inválida.
 
-## Slide 6 — Datas e indicadores · 3:20–4:20
+## Slide 6 — Prazos e gráficos · 3:20–4:20
 
-“Java também calcula os prazos e indicadores. Usei a API java.time, com LocalDateTime, Duration e um Clock injetado. Isso permite controlar o tempo nos testes. Ao consumir oitenta por cento do prazo, o SLA entra em risco; ao atingir o limite sem conclusão, fica violado. O backend calcula os tempos médios de resolução e primeiro atendimento e compartilha as definições entre endpoints e exportações. O dashboard apresenta os resultados com Chart.js. As metas futuras pendentes ficam fora do percentual global de cumprimento.”
+“O sistema também acompanha o prazo de atendimento. Esse prazo é chamado de SLA. O Java faz os cálculos usando as datas do chamado. Quando oitenta por cento do prazo já passou, aparece um alerta. Por exemplo, se o prazo fosse de dez horas, o alerta apareceria depois de oito horas. Se o limite for atingido sem concluir aquela etapa, o sistema indica atraso. Os gráficos ajudam a enxergar o resultado: quantos chamados existem, quantos foram resolvidos e quanto tempo a equipe leva para atender. O Java calcula os números, e a biblioteca de gráficos mostra essas informações na tela.”
 
-**Aponte:** os indicadores e o exemplo com `Duration`. Se perguntarem: MTTR mede abertura até resolução; FRT mede abertura até primeiro início de atendimento no histórico.
+**Na tela:** mostre os indicadores e um gráfico. Não é necessário explicar a fórmula linha por linha.
 
 ## Slide 7 — Resultado e aprendizado · 4:20–5:00
 
-“O principal resultado foi conectar os conceitos da linguagem em uma aplicação funcional: classes, interfaces, records, enums, exceções e manipulação de datas. Também trabalhei com API REST, persistência JPA, autenticação JWT e testes automatizados. O último build validado possui sessenta e quatro testes aprovados, incluindo regras de negócio, segurança e integração. O código e as instruções de execução estão no GitHub. O trabalho mostra como uma regra do domínio pode se transformar em comportamento verificável no sistema.”
+“O principal aprendizado foi usar os conceitos de Java em um sistema que funciona na prática. Trabalhei com classes para dividir as tarefas, records para reunir dados, enums para definir opções e exceções para tratar situações inválidas. O projeto também tem login, banco de dados e testes automáticos. Na última execução completa registrada, os sessenta e quatro testes passaram. O código e as instruções estão no GitHub. Obrigado! Fico à disposição para as perguntas.”
 
-**Finalize:** “Obrigado! Posso mostrar algum trecho ou responder às perguntas.”
+**Na tela:** destaque Java e o endereço do repositório.
+
+## Se o professor perguntar
+
+- **Por que Java?** Porque permite organizar as regras em classes e oferece recursos para trabalhar com dados, datas e tratamento de erros.
+- **O que é Spring Boot?** É uma ferramenta que facilita criar e executar a aplicação web em Java.
+- **O que é banco de dados?** É onde o sistema guarda informações, como usuários e chamados.
+- **O que os testes fazem?** Conferem automaticamente se determinados comportamentos do sistema funcionam como esperado.
+- **O que é SLA?** É o prazo definido para responder ou resolver um chamado.
 
 ## Preparação rápida
 
-- Ensaie uma vez com cronômetro; preserve o foco nos dois trechos Java.
-- Leve o PDF em um pendrive e mantenha uma cópia acessível pelo GitHub.
-- O PDF já contém capturas reais do sistema; a apresentação funciona offline.
-- Se houver tempo para demonstração, execute `./executar.ps1 -Perfil demo` com JDK 21 e faça login com a conta demonstrativa documentada no README principal.
-- Os 64 testes são evidência do último build validado, não uma porcentagem de cobertura.
+- Abra `ChamadoTI_Apresentacao_Java.pdf` em tela cheia. Ele já contém imagens reais das telas e do código, então pode ser apresentado sem abrir o sistema.
+- Ensaie com um cronômetro. Faça pequenas pausas para apontar as imagens e explicar os dois trechos de Java.
+- Use as falas como apoio; não precisa decorar palavra por palavra.
+- Leve o PDF em um pendrive e mantenha outra cópia acessível pelo GitHub.
+- Os 64 testes se referem à última execução completa registrada, não à porcentagem de código testado.
 
 Repositório: https://github.com/ssousa230890/ChamadoTI
